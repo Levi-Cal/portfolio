@@ -2,7 +2,7 @@
 
 My personal portfolio website, built for the IT 110 (Web Systems and Technologies) final project.
 
-**Live site:** _add your Vercel link here_
+**Live site:** https://levi-cal.vercel.app
 
 ## Sections
 
