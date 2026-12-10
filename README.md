@@ -7,7 +7,7 @@ My personal portfolio website, built for the IT 110 (Web Systems and Technologie
 ## Sections
 
 - **Home**: intro and the course index card
-- **Work (Projects)**: selected projects with category filters
+- **Projects**: selected projects with category filters and links
 - **About (Skills)**: background and a "skills in practice" list
 - **Contact**: email link, copy-email button, and a validated contact form
 

@@ -5,7 +5,7 @@
    3. Shared pieces: container, labels, headings, buttons
    4. Header & navigation
    5. Hero (Home) + course index card
-   6. Work / projects
+   6. Projects
    7. About + skills
    8. Contact + footer
    9. Scroll-reveal animation
@@ -105,7 +105,7 @@ a { color: inherit; }
   border-block: 1px solid var(--line);
 }
 
-/* Small monospace labels, e.g. "01 / WORK" */
+/* Small monospace labels, e.g. "01 / PROJECTS" */
 .label,
 .label-light {
   font-family: var(--font-mono);
@@ -271,7 +271,7 @@ a { color: inherit; }
   margin-bottom: .75rem;
 }
 
-/* ---------- 6. Work / projects ---------- */
+/* ---------- 6. Projects ---------- */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -369,6 +369,17 @@ a { color: inherit; }
 }
 
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+.card-link {
+  align-self: flex-start;
+  margin-top: .9rem;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.card-link:hover { color: var(--accent-hover); }
 .tags li {
   padding: .15rem .5rem;
   border-radius: 4px;
