@@ -26,7 +26,7 @@ portfolio/
 ├── index.html        # page markup
 ├── css/style.css     # all styles
 ├── js/main.js        # all interactivity
-├── assets/           # favicon and images
+├── assets/           # favicon
 └── README.md
 ```
 
