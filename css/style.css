@@ -471,6 +471,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
   .about-grid,
   .contact-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .about-grid .section-head,
+  .contact-grid .section-head { margin-bottom: 0; }
 }
 
 @media (max-width: 768px) {
