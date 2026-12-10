@@ -6,16 +6,18 @@ My personal portfolio website, built for the IT 110 (Web Systems and Technologie
 
 ## Sections
 
-- **Home**: intro and call to action
-- **About**: background, education, and what I'm currently learning
-- **Projects / Skills**: selected projects (filterable) and a skills list
-- **Contact**: a validated contact form and social links
+- **Home**: intro and the course index card
+- **Work (Projects)**: selected projects with category filters
+- **About (Skills)**: background and a "skills in practice" list
+- **Contact**: email link, copy-email button, and a validated contact form
+
+The layout is based on a design I made in Figma (desktop and mobile frames).
 
 ## Built with
 
 - HTML5 (semantic elements)
 - CSS3 (custom properties, Flexbox, Grid, media queries); no CSS framework
-- Vanilla JavaScript: mobile navigation, light/dark theme saved in `localStorage`, active-section highlighting, project filtering, scroll-reveal animations, and contact form validation
+- Vanilla JavaScript: active-section highlighting in the nav, a count-up animation, project filtering, scroll-reveal animations, a copy-to-clipboard button, and contact form validation
 
 ## Folder structure
 
