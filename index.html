@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Levi Mala | Portfolio</title>
+  <meta name="description" content="Portfolio of Levi Mala, a BSIT student who builds web systems and databases.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Apply saved theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="logo">Levi<span>.</span></a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li>
+          <button class="theme-toggle" aria-label="Switch color theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section id="home" class="hero container">
+      <div class="hero-text">
+        <p class="eyebrow">BSIT student · Web &amp; Database Developer</p>
+        <h1>Hi, I'm Levi.<br>I build <em>web systems</em> that solve real problems.</h1>
+        <p class="lead">
+          I design databases, write backends, and build clean interfaces. Lately that has meant
+          school systems for borrowing equipment, enrolling students, and ordering online.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">See my work</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+      <div class="hero-card reveal" aria-hidden="true">
+        <div class="avatar">LM</div>
+        <ul class="hero-stats">
+          <li><strong>5+</strong><span>school projects</span></li>
+          <li><strong>3</strong><span>systems built in teams</span></li>
+          <li><strong>∞</strong><span>cups of coffee</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="section-head">
+          <p class="eyebrow">About</p>
+          <h2>A little about me</h2>
+        </div>
+        <div class="about-body reveal">
+          <p>
+            I'm a Bachelor of Science in Information Technology student who likes knowing how a
+            system works from the database up to the screen. I enjoy turning a messy real-world
+            process into something organized, like who borrowed which equipment, or which
+            student is enrolled where.
+          </p>
+          <p>
+            Most of my projects are team projects, so I've also learned to use Git, write
+            documentation, and present our work. Outside of code, I help organize student
+            events and academic activities.
+          </p>
+          <dl class="facts">
+            <div><dt>Education</dt><dd>BSIT, 2nd year</dd></div>
+            <div><dt>Focus</dt><dd>Backend, databases, web UI</dd></div>
+            <div><dt>Currently learning</dt><dd>Deployment &amp; responsive design</dd></div>
+            <div><dt>Based in</dt><dd>Philippines</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Projects</p>
+          <h2>Selected work</h2>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+          <button class="filter-btn" data-filter="backend" aria-pressed="false">Backend</button>
+          <button class="filter-btn" data-filter="database" aria-pressed="false">Database</button>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card reveal" data-category="web database">
+            <div class="project-top"><span class="tag">IT 109</span></div>
+            <h3>EquipSync</h3>
+            <p>An equipment borrowing system for a student council. It tracks items, borrowers, and due dates, so nothing goes missing between events.</p>
+            <ul class="stack"><li>System design</li><li>Database</li><li>Web UI</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="backend database">
+            <div class="project-top"><span class="tag">ITE 18</span></div>
+            <h3>BahayHub Backend</h3>
+            <p>The backend for a housing listing platform: a planned ERD, an API, and documentation written alongside the code.</p>
+            <ul class="stack"><li>Backend</li><li>ERD</li><li>REST API</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="web backend">
+            <div class="project-top"><span class="tag">Team project</span></div>
+            <h3>PreOrderAni</h3>
+            <p>A pre-order system for small sellers. Customers reserve products ahead of time, and sellers can see the demand before they restock.</p>
+            <ul class="stack"><li>Web</li><li>ERD</li><li>Backend</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="database">
+            <div class="project-top"><span class="tag">IT 108</span></div>
+            <h3>Enrollment Workflow &amp; Secure Views</h3>
+            <p>An enrollment database that uses SQL views to hide sensitive student data from users who don't need it.</p>
+            <ul class="stack"><li>SQL</li><li>Views</li><li>Data privacy</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-top"><span class="tag">IT 110</span></div>
+            <h3>This Portfolio</h3>
+            <p>A responsive site built by hand with HTML, CSS, and JavaScript, then deployed on Vercel from GitHub.</p>
+            <ul class="stack"><li>HTML</li><li>CSS Grid</li><li>JavaScript</li></ul>
+          </article>
+        </div>
+        <p class="empty-msg" hidden>No projects in this category yet.</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Skills</p>
+          <h2>What I work with</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3>Frontend</h3>
+            <ul class="chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsive design</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Backend &amp; Data</h3>
+            <ul class="chips"><li>SQL</li><li>ERD design</li><li>Normalization</li><li>REST APIs</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Tools</h3>
+            <ul class="chips"><li>Git &amp; GitHub</li><li>VS Code</li><li>Vercel</li><li>Figma</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Other</h3>
+            <ul class="chips"><li>Technical writing</li><li>Teamwork</li><li>Presenting</li><li>Event organizing</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section-alt">
+      <div class="container contact-grid">
+        <div class="section-head">
+          <p class="eyebrow">Contact</p>
+          <h2>Let's talk</h2>
+          <p class="lead">Have a question, a project, or an opportunity? Send me a message.</p>
+          <ul class="socials">
+            <li><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="mailto:you@example.com">you@example.com</a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            <small class="error" aria-live="polite"></small>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Levi Mala. Built with HTML, CSS &amp; JavaScript.</p>
+      <a href="#home" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
