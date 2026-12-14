@@ -7,11 +7,11 @@ desktop.ini
 .vscode/
 .idea/
 
-# Dependencies and local env (in case tools are added later)
+# Dependencies (in case tools are added later)
 node_modules/
-.env
-.env.local
+
+# Local environment files (.env, .env.local, and others)
+.env*
 
 # Vercel
 .vercel/
-.env*
