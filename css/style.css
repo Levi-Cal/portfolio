@@ -390,6 +390,49 @@ a { color: inherit; }
 
 .empty-msg { margin-top: 1.5rem; color: var(--muted); }
 
+/* ---------- 6b. Certificates ---------- */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  transition: transform .25s, box-shadow .25s;
+}
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(30, 70, 32, .08);
+}
+
+.cert-thumb {
+  display: block;
+  padding: .75rem;
+  background: var(--tone-olive);
+  border-bottom: 1px solid var(--line);
+}
+.cert-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(30, 70, 32, .12);
+}
+
+.card-body .cert-meta {
+  flex: 1;
+  font: 400 .72rem/1.7 var(--font-mono);
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+  margin-bottom: 0;
+}
+
 /* ---------- 7. About + skills ---------- */
 .about-grid {
   display: grid;
@@ -525,12 +568,14 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn:hover,
-  .project-card:hover { transform: none; }
+  .project-card:hover,
+  .cert-card:hover { transform: none; }
 }
 
 /* ---------- 10. Responsive ---------- */
 @media (max-width: 900px) {
   .project-grid { grid-template-columns: repeat(2, 1fr); }
+  .cert-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-grid { grid-template-columns: 1fr 280px; gap: 2.5rem; }
   .index-number { font-size: 5.5rem; }
 }
@@ -549,6 +594,7 @@ a { color: inherit; }
   .index-number { font-size: 5rem; }
 
   .project-grid { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: 1fr; max-width: 420px; }
 
   .contact-top { flex-direction: column; gap: 0; }
   .email-actions { align-items: flex-start; margin-top: 1.25rem; }
@@ -556,7 +602,9 @@ a { color: inherit; }
   .site-footer { flex-direction: column; gap: .3rem; }
 }
 
-@media (max-width: 380px) {
+/* Four nav links need the room on small phones: show only the 110 badge */
+@media (max-width: 480px) {
+  .brand-name { display: none; }
   .nav-links { gap: 1rem; }
-  .brand { font-size: .95rem; }
+  .nav-link { font-size: .85rem; }
 }
