@@ -14,12 +14,10 @@
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  /* Palette */
-  --crimson: #dc143c;
-  --burgundy: #800020;
-  --amber: #b45309;
-  --olive: #606e47;
+  /* Palette: Forest Green with Amber as its accent */
   --forest: #1e4620;
+  --amber: #b45309;
+  --amber-dark: #92400e;             /* darker Amber for hover */
 
   /* Neutrals */
   --paper: #f6f6f1;
@@ -30,18 +28,17 @@
   /* Roles */
   --ink: var(--forest);              /* main text and dark sections */
   --ink-soft: #4f5a54;               /* body text on light backgrounds */
-  --muted: var(--olive);             /* labels and secondary text */
-  --accent: var(--crimson);          /* buttons */
-  --accent-hover: var(--burgundy);
+  --muted: #49694a;                  /* lighter Forest Green: labels and secondary text */
+  --accent: var(--amber);            /* buttons and links */
+  --accent-hover: var(--amber-dark);
   --accent-on-dark: #f4c089;         /* light amber: highlighted text on Forest Green */
   --on-dark-soft: #d4ddd2;           /* regular text on Forest Green */
   --dark-line: #466748;              /* borders on Forest Green */
   --dark-field: #173a19;             /* form fields on Forest Green */
 
   /* Light tints of the palette for card previews and tags */
-  --tone-olive: #dbded2;
+  --tone-green: #d8ddd4;
   --tone-amber: #ead9c7;
-  --tone-crimson: #f1cdd0;
 
   --danger-on-dark: #ffb4a6;
 
@@ -106,15 +103,13 @@ a { color: inherit; }
 }
 
 /* Small monospace labels, e.g. "01 / PROJECTS" */
-.label,
-.label-light {
+.label {
   font-family: var(--font-mono);
   font-size: .72rem;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
 .label { color: var(--muted); margin-bottom: 1rem; }
-.label-light { color: var(--on-dark-soft); }
 .label-accent { color: var(--accent-on-dark); }
 
 .display {
@@ -235,40 +230,26 @@ a { color: inherit; }
   align-items: start;
 }
 
-.index-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 325px;
-  margin-top: .75rem;
-  padding: 1.5rem 1.6rem;
-  border-radius: 10px;
+/* Photo with a Forest Green block offset behind it */
+.hero-photo {
+  position: relative;
+  margin: .75rem 1rem 1rem 0;
+}
+.hero-photo::before {
+  content: "";
+  position: absolute;
+  inset: 1rem -1rem -1rem 1rem;
+  border-radius: 12px;
   background: var(--ink);
-  color: var(--paper);
 }
-
-.index-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.index-row:first-child { padding-bottom: 1.25rem; border-bottom: 1px solid var(--dark-line); }
-.index-row:last-child { padding-top: 1.25rem; border-top: 1px solid var(--dark-line); }
-
-.index-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 1.5rem 0;
-}
-.index-number {
-  font-size: 7rem;
-  font-weight: 800;
-  line-height: .9;
-  letter-spacing: -.06em;
-  color: var(--accent-on-dark);
-  font-variant-numeric: tabular-nums;
-  margin-bottom: .75rem;
+.hero-photo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
 }
 
 /* ---------- 6. Projects ---------- */
@@ -319,8 +300,7 @@ a { color: inherit; }
   min-height: 136px;
   padding: 1rem 1.1rem 1.2rem;
 }
-.tone-olive { background: var(--tone-olive); }
-.tone-crimson { background: var(--tone-crimson); }
+.tone-green { background: var(--tone-green); }
 .tone-amber { background: var(--tone-amber); }
 
 .preview-meta {
@@ -414,7 +394,7 @@ a { color: inherit; }
 .cert-thumb {
   display: block;
   padding: .75rem;
-  background: var(--tone-olive);
+  background: var(--tone-green);
   border-bottom: 1px solid var(--line);
 }
 .cert-thumb img {
@@ -577,7 +557,6 @@ a { color: inherit; }
   .project-grid { grid-template-columns: repeat(2, 1fr); }
   .cert-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-grid { grid-template-columns: 1fr 280px; gap: 2.5rem; }
-  .index-number { font-size: 5.5rem; }
 }
 
 @media (max-width: 720px) {
@@ -590,8 +569,7 @@ a { color: inherit; }
   .display { font-size: clamp(2.6rem, 12vw, 3.4rem); margin-bottom: 1rem; }
   .lead { font-size: 1rem; }
 
-  .index-card { min-height: 0; margin-top: 0; }
-  .index-number { font-size: 5rem; }
+  .hero-photo { max-width: 300px; margin-top: 0; }
 
   .project-grid { grid-template-columns: 1fr; }
   .cert-grid { grid-template-columns: 1fr; max-width: 420px; }

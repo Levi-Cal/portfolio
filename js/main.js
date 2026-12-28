@@ -1,17 +1,14 @@
 /* =========================================================
    Portfolio interactivity
    1. Active nav link while scrolling
-   2. "110" count-up on the course index card
-   3. Project filter
-   4. Scroll-reveal animations
-   5. Copy email button
-   6. Contact form validation
-   7. Footer year
+   2. Project filter
+   3. Scroll-reveal animations
+   4. Copy email button
+   5. Contact form validation
+   6. Footer year
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   /* ---------- 1. Active nav link ---------- */
   const navLinks = document.querySelectorAll(".nav-link");
   const sections = document.querySelectorAll("main section[id]");
@@ -27,23 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   sections.forEach((section) => sectionObserver.observe(section));
 
-  /* ---------- 2. Count-up number ---------- */
-  const counter = document.querySelector("[data-count]");
-  if (counter && !reduceMotion) {
-    const target = Number(counter.dataset.count);
-    const duration = 1200;
-    const start = performance.now();
-
-    function tick(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // ease-out
-      counter.textContent = Math.round(eased * target);
-      if (progress < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  /* ---------- 3. Project filter ---------- */
+  /* ---------- 2. Project filter ---------- */
   const filterBtns = document.querySelectorAll(".filter-btn");
   const cards = document.querySelectorAll(".project-card");
   const emptyMsg = document.querySelector(".empty-msg");
@@ -68,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* ---------- 4. Scroll reveal ---------- */
+  /* ---------- 3. Scroll reveal ---------- */
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -80,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-  /* ---------- 5. Copy email ---------- */
+  /* ---------- 4. Copy email ---------- */
   const copyBtn = document.querySelector(".copy-btn");
   copyBtn.addEventListener("click", async () => {
     try {
@@ -92,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => { copyBtn.textContent = "Copy email"; }, 2000);
   });
 
-  /* ---------- 6. Contact form ---------- */
+  /* ---------- 5. Contact form ---------- */
   const form = document.querySelector(".contact-form");
   const statusMsg = form.querySelector(".form-status");
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -144,6 +125,6 @@ document.addEventListener("DOMContentLoaded", () => {
     form.reset();
   });
 
-  /* ---------- 7. Footer year ---------- */
+  /* ---------- 6. Footer year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
 });
